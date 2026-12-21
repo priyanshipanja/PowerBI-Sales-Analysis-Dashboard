@@ -1,18 +1,18 @@
 {
-  "name": "WarmEditorialSuperstore",
+  "name": "ZomatoSalesAnalyticsTheme",
   "dataColors": [
-    "#675647",
-    "#6C6E36",
-    "#E3BD90",
-    "#9E3B24",
-    "#8A7968",
-    "#9A9B64",
-    "#DFD3B5",
-    "#3B3B3B"
+    "#E23744",
+    "#1C1C1C",
+    "#267E3E",
+    "#CB202D",
+    "#FF7E8B",
+    "#696969",
+    "#E59819",
+    "#9C9C9C"
   ],
-  "background": "#FAF7F1",
-  "foreground": "#3B3B3B",
-  "tableAccent": "#675647",
+  "background": "#FFFFFF",
+  "foreground": "#1C1C1C",
+  "tableAccent": "#E23744",
   "visualStyles": {
     "*": {
       "*": {
@@ -20,7 +20,7 @@
           {
             "color": {
               "solid": {
-                "color": "#FAF7F1"
+                "color": "#FFFFFF"
               }
             },
             "transparency": 0
@@ -31,20 +31,20 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#C0BDBC"
+                "color": "#E8E8E8"
               }
             },
-            "radius": 8
+            "radius": 10
           }
         ],
         "title": [
           {
             "fontColor": {
               "solid": {
-                "color": "#675647"
+                "color": "#E23744"
               }
             },
-            "fontFamily": "Georgia",
+            "fontFamily": "Segoe UI",
             "fontSize": 12,
             "bold": true
           }
@@ -57,7 +57,7 @@
           {
             "color": {
               "solid": {
-                "color": "#3B3B3B"
+                "color": "#1C1C1C"
               }
             },
             "fontSize": 24
@@ -67,7 +67,7 @@
           {
             "color": {
               "solid": {
-                "color": "#675647"
+                "color": "#696969"
               }
             },
             "fontSize": 11

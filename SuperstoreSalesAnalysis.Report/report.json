@@ -44,7 +44,7 @@
           "z": 0,
           "width": 650,
           "height": 68,
-          "config": "{\"name\": \"p1_hdr\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 12, \"z\": 0, \"width\": 650, \"height\": 68, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Superstore Sales & Profitability Analysis\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontFamily\": \"Georgia\", \"fontSize\": \"18pt\", \"color\": \"#675647\"}}]}, {\"textRuns\": [{\"value\": \"Kaggle Retail Dataset (2014-2017) | Star Schema & DAX Intelligence\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#3B3B3B\"}}]}]}}]}}}",
+          "config": "{\"name\": \"p1_hdr\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 12, \"z\": 0, \"width\": 650, \"height\": 68, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Superstore Sales & Profitability Analysis\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontFamily\": \"Segoe UI\", \"fontSize\": \"18pt\", \"color\": \"#E23744\"}}]}, {\"textRuns\": [{\"value\": \"Kaggle Retail Dataset (2014-2017) | Star Schema & DAX Intelligence\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#1C1C1C\"}}]}]}}]}}}",
           "filters": "[]"
         },
         {
@@ -174,7 +174,7 @@
           "z": 0,
           "width": 740,
           "height": 68,
-          "config": "{\"name\": \"p2_hdr\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 12, \"z\": 0, \"width\": 740, \"height\": 68, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Product Portfolio & Discount Margin Erosion\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontFamily\": \"Georgia\", \"fontSize\": \"18pt\", \"color\": \"#675647\"}}]}, {\"textRuns\": [{\"value\": \"Identifying unprofitable sub-categories (Tables, Bookcases) and heavy-discount losses\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#3B3B3B\"}}]}]}}]}}}",
+          "config": "{\"name\": \"p2_hdr\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 12, \"z\": 0, \"width\": 740, \"height\": 68, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Product Portfolio & Discount Margin Erosion\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontFamily\": \"Segoe UI\", \"fontSize\": \"18pt\", \"color\": \"#E23744\"}}]}, {\"textRuns\": [{\"value\": \"Identifying unprofitable sub-categories (Tables, Bookcases) and heavy-discount losses\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#1C1C1C\"}}]}]}}]}}}",
           "filters": "[]"
         },
         {
@@ -277,7 +277,7 @@
           "z": 0,
           "width": 740,
           "height": 68,
-          "config": "{\"name\": \"p3_hdr\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 12, \"z\": 0, \"width\": 740, \"height\": 68, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Customer Segments & Geographic Intelligence\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontFamily\": \"Georgia\", \"fontSize\": \"18pt\", \"color\": \"#675647\"}}]}, {\"textRuns\": [{\"value\": \"Customer lifetime revenue, shipping mode speed, and state-level profitability\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#3B3B3B\"}}]}]}}]}}}",
+          "config": "{\"name\": \"p3_hdr\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 12, \"z\": 0, \"width\": 740, \"height\": 68, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Customer Segments & Geographic Intelligence\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontFamily\": \"Segoe UI\", \"fontSize\": \"18pt\", \"color\": \"#E23744\"}}]}, {\"textRuns\": [{\"value\": \"Customer lifetime revenue, shipping mode speed, and state-level profitability\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#1C1C1C\"}}]}]}}]}}}",
           "filters": "[]"
         },
         {

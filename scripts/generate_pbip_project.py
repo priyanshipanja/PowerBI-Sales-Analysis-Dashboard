@@ -40,35 +40,35 @@ def build_pbir() -> Dict[str, Any]:
 
 def build_custom_theme() -> Dict[str, Any]:
     return {
-        "name": "WarmEditorialSuperstore",
+        "name": "ZomatoSalesAnalyticsTheme",
         "dataColors": [
-            "#675647",
-            "#6C6E36",
-            "#E3BD90",
-            "#9E3B24",
-            "#8A7968",
-            "#9A9B64",
-            "#DFD3B5",
-            "#3B3B3B",
+            "#E23744",
+            "#1C1C1C",
+            "#267E3E",
+            "#CB202D",
+            "#FF7E8B",
+            "#696969",
+            "#E59819",
+            "#9C9C9C",
         ],
-        "background": "#FAF7F1",
-        "foreground": "#3B3B3B",
-        "tableAccent": "#675647",
+        "background": "#FFFFFF",
+        "foreground": "#1C1C1C",
+        "tableAccent": "#E23744",
         "visualStyles": {
             "*": {
                 "*": {
-                    "background": [{"color": {"solid": {"color": "#FAF7F1"}}, "transparency": 0}],
+                    "background": [{"color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}],
                     "border": [
                         {
                             "show": True,
-                            "color": {"solid": {"color": "#C0BDBC"}},
-                            "radius": 8,
+                            "color": {"solid": {"color": "#E8E8E8"}},
+                            "radius": 10,
                         }
                     ],
                     "title": [
                         {
-                            "fontColor": {"solid": {"color": "#675647"}},
-                            "fontFamily": "Georgia",
+                            "fontColor": {"solid": {"color": "#E23744"}},
+                            "fontFamily": "Segoe UI",
                             "fontSize": 12,
                             "bold": True,
                         }
@@ -77,8 +77,8 @@ def build_custom_theme() -> Dict[str, Any]:
             },
             "card": {
                 "*": {
-                    "labels": [{"color": {"solid": {"color": "#3B3B3B"}}, "fontSize": 24}],
-                    "categoryLabels": [{"color": {"solid": {"color": "#675647"}}, "fontSize": 11}],
+                    "labels": [{"color": {"solid": {"color": "#1C1C1C"}}, "fontSize": 24}],
+                    "categoryLabels": [{"color": {"solid": {"color": "#696969"}}, "fontSize": 11}],
                 }
             },
         },
@@ -633,9 +633,9 @@ def _make_textbox(vid: str, x: float, y: float, w: float, h: float, z: int, head
                                             "value": heading,
                                             "textStyle": {
                                                 "fontWeight": "bold",
-                                                "fontFamily": "Georgia",
+                                                "fontFamily": "Segoe UI",
                                                 "fontSize": "18pt",
-                                                "color": "#675647",
+                                                "color": "#E23744",
                                             },
                                         }
                                     ]
@@ -646,7 +646,7 @@ def _make_textbox(vid: str, x: float, y: float, w: float, h: float, z: int, head
                                             "value": subtitle,
                                             "textStyle": {
                                                 "fontSize": "10pt",
-                                                "color": "#3B3B3B",
+                                                "color": "#1C1C1C",
                                             },
                                         }
                                     ]

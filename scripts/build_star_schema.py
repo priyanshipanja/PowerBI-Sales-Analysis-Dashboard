@@ -18,15 +18,15 @@ RAW_CSV = os.path.join(ROOT_DIR, "data", "raw", "Sample - Superstore.csv")
 PROCESSED_DIR = os.path.join(ROOT_DIR, "data", "processed")
 ASSETS_DIR = os.path.join(ROOT_DIR, "assets")
 
-# Editorial Warm Palette
-UMBER = "#675647"
-SAND = "#E3BD90"
-CREAM = "#DFD3B5"
-STONE = "#C0BDBC"
-OLIVE = "#6C6E36"
-CHARCOAL = "#3B3B3B"
-RUST = "#9E3B24"
-PAGE_BG = "#FAF7F1"
+# Zomato Brand Palette
+UMBER = "#E23744"
+SAND = "#FF7E8B"
+CREAM = "#FFF5F6"
+STONE = "#E8E8E8"
+OLIVE = "#267E3E"
+CHARCOAL = "#1C1C1C"
+RUST = "#CB202D"
+PAGE_BG = "#FFFFFF"
 
 
 def classify_discount(d: float) -> str:

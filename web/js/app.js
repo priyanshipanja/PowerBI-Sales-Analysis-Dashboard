@@ -98,8 +98,8 @@
     const padL = 62, padR = 16, padT = 18, padB = 30;
     const pw = w - padL - padR, ph = h - padT - padB;
 
-    ctx.strokeStyle = "rgba(192,189,188,0.45)";
-    ctx.fillStyle = "#675647";
+    ctx.strokeStyle = "rgba(232,232,232,0.85)";
+    ctx.fillStyle = "#696969";
     ctx.font = "11px sans-serif";
     for (let i = 0; i <= 4; i++) {
       const y = padT + (ph / 4) * i;
@@ -110,8 +110,8 @@
 
     const stepX = rows.length > 1 ? pw / (rows.length - 1) : 0;
 
-    // Area fill
-    ctx.fillStyle = "rgba(227, 189, 144, 0.35)";
+    // Area fill (Zomato Soft Crimson Blush)
+    ctx.fillStyle = "rgba(226, 55, 68, 0.14)";
     ctx.beginPath();
     rows.forEach((r, i) => {
       const x = padL + i * stepX;
@@ -122,23 +122,23 @@
     ctx.lineTo(padL, padT + ph);
     ctx.closePath(); ctx.fill();
 
-    // Sales line (#675647)
-    ctx.strokeStyle = "#675647"; ctx.lineWidth = 2.4; ctx.beginPath();
+    // Sales line (Zomato Red #E23744)
+    ctx.strokeStyle = "#E23744"; ctx.lineWidth = 2.6; ctx.beginPath();
     rows.forEach((r, i) => {
       const x = padL + i * stepX, y = padT + ph - (r.Sales / maxVal) * ph;
       if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     });
     ctx.stroke();
 
-    // Profit line (#6C6E36)
-    ctx.strokeStyle = "#6C6E36"; ctx.lineWidth = 2.0; ctx.beginPath();
+    // Profit line (Zomato Green #267E3E)
+    ctx.strokeStyle = "#267E3E"; ctx.lineWidth = 2.2; ctx.beginPath();
     rows.forEach((r, i) => {
       const x = padL + i * stepX, y = padT + ph - (Math.max(0, r.Profit) / maxVal) * ph;
       if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     });
     ctx.stroke();
 
-    ctx.fillStyle = "#3B3B3B";
+    ctx.fillStyle = "#1C1C1C";
     rows.forEach((r, i) => {
       if (i % Math.max(1, Math.floor(rows.length / 6)) === 0) {
         ctx.fillText(r.Year_Month, padL + i * stepX - 18, h - 8);
@@ -152,7 +152,7 @@
     const w = c.width, h = c.height;
     ctx.clearRect(0, 0, w, h);
     const total = cats.reduce((s, r) => s + r.Sales, 0) || 1;
-    const colors = ["#675647", "#6C6E36", "#E3BD90"];
+    const colors = ["#E23744", "#1C1C1C", "#267E3E"];
     const cx = 135, cy = h / 2, rOut = 88, rIn = 48;
 
     let angle = -Math.PI / 2;
@@ -170,11 +170,11 @@
       const ly = 65 + i * 52;
       ctx.fillStyle = colors[i % colors.length];
       ctx.fillRect(260, ly, 14, 14);
-      ctx.fillStyle = "#3B3B3B";
+      ctx.fillStyle = "#1C1C1C";
       ctx.font = "bold 13px sans-serif";
       ctx.fillText(row.Category, 282, ly + 12);
       ctx.font = "12px monospace";
-      ctx.fillStyle = "#675647";
+      ctx.fillStyle = "#696969";
       ctx.fillText(`${fmtUSD(row.Sales)} (${((row.Sales / total) * 100).toFixed(1)}%)`, 282, ly + 28);
     });
   }
@@ -194,7 +194,7 @@
     const zeroX = padL + ((0 - minV) / span) * pw;
     const rowH = ph / items.length;
 
-    ctx.strokeStyle = "#3B3B3B"; ctx.lineWidth = 1;
+    ctx.strokeStyle = "#1C1C1C"; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(zeroX, padT); ctx.lineTo(zeroX, h - padB); ctx.stroke();
 
     ctx.font = "11px sans-serif";
@@ -204,15 +204,15 @@
       const valW = (Math.abs(it.val) / span) * pw;
       const x = it.val >= 0 ? zeroX : zeroX - valW;
 
-      ctx.fillStyle = it.val < 0 ? "#9E3B24" : "#6C6E36";
+      ctx.fillStyle = it.val < 0 ? "#CB202D" : "#E23744";
       ctx.fillRect(x, y, valW, bh);
 
-      ctx.fillStyle = "#3B3B3B";
+      ctx.fillStyle = "#1C1C1C";
       ctx.textAlign = "right";
       ctx.fillText(it.label.slice(0, 16), padL - 8, y + bh * 0.78);
 
       ctx.textAlign = "left";
-      ctx.fillStyle = "#675647";
+      ctx.fillStyle = "#696969";
       ctx.fillText("$" + Math.round(it.val).toLocaleString(), (it.val >= 0 ? zeroX + valW : zeroX) + 6, y + bh * 0.78);
     });
     ctx.textAlign = "left";
@@ -232,7 +232,7 @@
     const pw = w - padL - padR, ph = h - padT - padB;
     const zeroY = padT + (maxM / span) * ph;
 
-    ctx.strokeStyle = "#3B3B3B"; ctx.lineWidth = 1;
+    ctx.strokeStyle = "#1C1C1C"; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(padL, zeroY); ctx.lineTo(w - padR, zeroY); ctx.stroke();
 
     const slotW = pw / rows.length;
@@ -243,10 +243,10 @@
       const barH = (Math.abs(r.Margin_Pct) / span) * ph;
       const y = r.Margin_Pct >= 0 ? zeroY - barH : zeroY;
 
-      ctx.fillStyle = r.Margin_Pct >= 0 ? "#6C6E36" : "#9E3B24";
+      ctx.fillStyle = r.Margin_Pct >= 0 ? "#267E3E" : "#E23744";
       ctx.fillRect(cx, y, barW, barH);
 
-      ctx.fillStyle = "#3B3B3B";
+      ctx.fillStyle = "#1C1C1C";
       ctx.textAlign = "center";
       ctx.fillText(`${r.Margin_Pct.toFixed(1)}%`, cx + barW / 2, r.Margin_Pct >= 0 ? y - 6 : y + barH + 14);
       ctx.font = "11px sans-serif";
