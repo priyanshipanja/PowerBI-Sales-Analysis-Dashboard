@@ -3,10 +3,10 @@
 ![Power BI](https://img.shields.io/badge/Power%20BI-PBIP%20%2B%20TMSL%20%2B%20DAX-F2C811?style=flat-square&logo=powerbi&logoColor=black)
 ![Data Source](https://img.shields.io/badge/Dataset-Kaggle%20Superstore%20(9%2C994%20Rows)-20BEFF?style=flat-square&logo=kaggle&logoColor=white)
 ![Python](https://img.shields.io/badge/ETL-Python%20%2B%20Pandas-3776AB?style=flat-square&logo=python&logoColor=white)
-![Architecture](https://img.shields.io/badge/Model-Kimball%20Star%20Schema-6C6E36?style=flat-square)
-![Theme](https://img.shields.io/badge/Theme-Warm%20Editorial%20Corporate-675647?style=flat-square)
+![Architecture](https://img.shields.io/badge/Model-Kimball%20Star%20Schema-267E3E?style=flat-square)
+![Theme](https://img.shields.io/badge/Theme-Zomato%20Crimson%20%26%20White-E23744?style=flat-square)
 
-An end-to-end **Power BI Sales Analysis Dashboard** built as a Git-native **Power BI Project (`.pbip`)** on top of the **Kaggle Superstore Retail Sales Dataset** (`vivek468/superstore-dataset-final`, `2014–2017`). Features automated Python ETL transforming the flat CSV into a 5-table **Kimball Star Schema**, **18 documented DAX measures**, a **custom corporate Power BI theme**, and a **3-page interactive Power BI report**.
+An end-to-end **Power BI Sales Analysis Dashboard** built as a Git-native **Power BI Project (`.pbip`)** on top of the **Kaggle Superstore Retail Sales Dataset** (`vivek468/superstore-dataset-final`, `2014–2017`). Features automated Python ETL transforming the flat CSV into a 5-table **Kimball Star Schema**, **18 documented DAX measures**, a **Zomato-inspired custom Power BI theme (`#E23744`, `#1C1C1C`, `#267E3E`)**, a **3-page Power BI report**, plus an **interactive local web BI viewer (`src/bi_viewer.py`)** with live cross-filtering slicers.
 
 ---
 
@@ -133,32 +133,39 @@ PowerBI-Sales-Analysis-Dashboard/
 │   ├── definition.pbir
 │   ├── report.json                                 # 3-page visual layout & query bindings
 │   └── StaticResources/RegisteredResources/
-│       └── WarmCorporateTheme.json                 # Custom corporate Power BI theme
+│       └── WarmCorporateTheme.json                 # Zomato-inspired Power BI theme (#E23744)
+├── src/
+│   └── bi_viewer.py                                # Interactive 3-page web BI viewer server
+├── web/                                            # Zomato-themed HTML/CSS/Canvas dashboard UI
 ├── data/
 │   ├── raw/Sample - Superstore.csv                 # Original Kaggle dataset (9,994 rows)
 │   └── processed/                                  # Star-schema CSVs & eda_summary.json
 ├── scripts/
 │   ├── build_star_schema.py                        # ETL, normalization & chart generator
 │   └── generate_pbip_project.py                    # Programmatic PBIP / TMSL / PBIR builder
-├── assets/                                         # Generated analytical visualizations
+├── assets/                                         # Generated Zomato-themed analytical charts
 └── tests/
     └── test_powerbi_project.py                     # Automated schema, FK & binding tests
 ```
 
 ---
 
-## How to Open in Power BI Desktop
+## How to Run / Open
 
-1. **Clone the repository:**
+### Option A: Interactive Browser BI Preview (Zero Power BI License Needed)
+```bash
+git clone https://github.com/priyanshipanja/PowerBI-Sales-Analysis-Dashboard.git
+cd PowerBI-Sales-Analysis-Dashboard
+pip install -r requirements.txt
+python src/bi_viewer.py
+```
+Open `http://127.0.0.1:8098` in your browser to explore all 4 report tabs and live slicers.
+
+### Option B: Open in Power BI Desktop
+1. **Open `SuperstoreSalesAnalysis.pbip`** in **Power BI Desktop** (November 2023 or newer).
+2. If your local clone folder differs from `C:\Users\hp\Projects\PowerBI-Sales-Analysis-Dashboard\data\processed`, update the **`DataFolderPath`** Power Query parameter in **Transform data → Edit parameters** and click **Refresh**.
+3. *(Optional)* Re-run ETL & automated validation tests:
    ```bash
-   git clone https://github.com/priyanshipanja/PowerBI-Sales-Analysis-Dashboard.git
-   cd PowerBI-Sales-Analysis-Dashboard
-   ```
-2. **Open `SuperstoreSalesAnalysis.pbip`** in **Power BI Desktop** (November 2023 or newer).
-3. If your local clone folder differs from `C:\Users\hp\Projects\PowerBI-Sales-Analysis-Dashboard\data\processed`, update the **`DataFolderPath`** Power Query parameter in **Transform data → Edit parameters** and click **Refresh**.
-4. *(Optional)* Re-run ETL & automated validation tests:
-   ```bash
-   pip install -r requirements.txt
    python scripts/build_star_schema.py
    python -m unittest discover -s tests -v
    ```
