@@ -1,0 +1,547 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "DataFolderPath",
+        "kind": "m",
+        "expression": [
+          "\"C:\\\\Users\\\\hp\\\\Projects\\\\PowerBI-Sales-Analysis-Dashboard\\\\data\\\\processed\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "name": "Fact_Sales",
+        "columns": [
+          {
+            "name": "Row_ID",
+            "dataType": "int64",
+            "sourceColumn": "Row_ID",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "Order_ID",
+            "dataType": "string",
+            "sourceColumn": "Order_ID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Order_Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Order_Date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "Ship_Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Ship_Date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "Customer_ID",
+            "dataType": "string",
+            "sourceColumn": "Customer_ID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Product_ID",
+            "dataType": "string",
+            "sourceColumn": "Product_ID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Geo_ID",
+            "dataType": "string",
+            "sourceColumn": "Geo_ID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Ship_Mode",
+            "dataType": "string",
+            "sourceColumn": "Ship_Mode",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Sales",
+            "dataType": "double",
+            "sourceColumn": "Sales",
+            "summarizeBy": "sum",
+            "formatString": "$#,0.00"
+          },
+          {
+            "name": "Quantity",
+            "dataType": "int64",
+            "sourceColumn": "Quantity",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Discount",
+            "dataType": "double",
+            "sourceColumn": "Discount",
+            "summarizeBy": "sum",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Profit",
+            "dataType": "double",
+            "sourceColumn": "Profit",
+            "summarizeBy": "sum",
+            "formatString": "$#,0.00"
+          },
+          {
+            "name": "Shipping_Days",
+            "dataType": "int64",
+            "sourceColumn": "Shipping_Days",
+            "summarizeBy": "average",
+            "formatString": "0"
+          },
+          {
+            "name": "Discount_Bucket",
+            "dataType": "string",
+            "sourceColumn": "Discount_Bucket",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Fact_Sales",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolderPath & \"\\\\Fact_Sales.csv\"),[Delimiter=\",\", Columns=14, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"Row_ID\", Int64.Type}, {\"Order_ID\", type text}, {\"Order_Date\", type date}, {\"Ship_Date\", type date}, {\"Customer_ID\", type text}, {\"Product_ID\", type text}, {\"Geo_ID\", type text}, {\"Ship_Mode\", type text}, {\"Sales\", type number}, {\"Quantity\", Int64.Type}, {\"Discount\", type number}, {\"Profit\", type number}, {\"Shipping_Days\", Int64.Type}, {\"Discount_Bucket\", type text}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_Date",
+        "dataCategory": "Time",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd",
+            "isKey": true
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "Quarter_Num",
+            "dataType": "int64",
+            "sourceColumn": "Quarter_Num",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "Quarter_Label",
+            "dataType": "string",
+            "sourceColumn": "Quarter_Label",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month_Num",
+            "dataType": "int64",
+            "sourceColumn": "Month_Num",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "Month_Name",
+            "dataType": "string",
+            "sourceColumn": "Month_Name",
+            "summarizeBy": "none",
+            "sortByColumn": "Month_Num"
+          },
+          {
+            "name": "Year_Month",
+            "dataType": "string",
+            "sourceColumn": "Year_Month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Day_of_Week",
+            "dataType": "string",
+            "sourceColumn": "Day_of_Week",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Is_Weekend",
+            "dataType": "boolean",
+            "sourceColumn": "Is_Weekend",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Date",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolderPath & \"\\\\Dim_Date.csv\"),[Delimiter=\",\", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"Date\", type date}, {\"Year\", Int64.Type}, {\"Quarter_Num\", Int64.Type}, {\"Quarter_Label\", type text}, {\"Month_Num\", Int64.Type}, {\"Month_Name\", type text}, {\"Year_Month\", type text}, {\"Day_of_Week\", type text}, {\"Is_Weekend\", type logical}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_Customer",
+        "columns": [
+          {
+            "name": "Customer_ID",
+            "dataType": "string",
+            "sourceColumn": "Customer_ID",
+            "summarizeBy": "none",
+            "isKey": true
+          },
+          {
+            "name": "Customer_Name",
+            "dataType": "string",
+            "sourceColumn": "Customer_Name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Segment",
+            "dataType": "string",
+            "sourceColumn": "Segment",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Customer",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolderPath & \"\\\\Dim_Customer.csv\"),[Delimiter=\",\", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"Customer_ID\", type text}, {\"Customer_Name\", type text}, {\"Segment\", type text}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_Product",
+        "columns": [
+          {
+            "name": "Product_ID",
+            "dataType": "string",
+            "sourceColumn": "Product_ID",
+            "summarizeBy": "none",
+            "isKey": true
+          },
+          {
+            "name": "Category",
+            "dataType": "string",
+            "sourceColumn": "Category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Sub_Category",
+            "dataType": "string",
+            "sourceColumn": "Sub_Category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Product_Name",
+            "dataType": "string",
+            "sourceColumn": "Product_Name",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Product",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolderPath & \"\\\\Dim_Product.csv\"),[Delimiter=\",\", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"Product_ID\", type text}, {\"Category\", type text}, {\"Sub_Category\", type text}, {\"Product_Name\", type text}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_Geography",
+        "columns": [
+          {
+            "name": "Geo_ID",
+            "dataType": "string",
+            "sourceColumn": "Geo_ID",
+            "summarizeBy": "none",
+            "isKey": true
+          },
+          {
+            "name": "Country",
+            "dataType": "string",
+            "sourceColumn": "Country",
+            "summarizeBy": "none",
+            "dataCategory": "Country"
+          },
+          {
+            "name": "Region",
+            "dataType": "string",
+            "sourceColumn": "Region",
+            "summarizeBy": "none",
+            "dataCategory": "Continent"
+          },
+          {
+            "name": "State",
+            "dataType": "string",
+            "sourceColumn": "State",
+            "summarizeBy": "none",
+            "dataCategory": "StateOrProvince"
+          },
+          {
+            "name": "City",
+            "dataType": "string",
+            "sourceColumn": "City",
+            "summarizeBy": "none",
+            "dataCategory": "City"
+          },
+          {
+            "name": "Postal_Code",
+            "dataType": "string",
+            "sourceColumn": "Postal_Code",
+            "summarizeBy": "none",
+            "dataCategory": "PostalCode"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Geography",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolderPath & \"\\\\Dim_Geography.csv\"),[Delimiter=\",\", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"Geo_ID\", type text}, {\"Country\", type text}, {\"Region\", type text}, {\"State\", type text}, {\"City\", type text}, {\"Postal_Code\", type text}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "_Measures",
+        "columns": [
+          {
+            "name": "MetricHolder",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "MetricHolder"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "_Measures",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE(\"MetricHolder\", INTEGER, {{1}})"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Sales",
+            "expression": "SUM(Fact_Sales[Sales])",
+            "formatString": "$#,0.00",
+            "displayFolder": "01. Core KPIs",
+            "description": "Total gross sales revenue across filtered selections."
+          },
+          {
+            "name": "Total Profit",
+            "expression": "SUM(Fact_Sales[Profit])",
+            "formatString": "$#,0.00",
+            "displayFolder": "01. Core KPIs",
+            "description": "Net profit earned across all order lines."
+          },
+          {
+            "name": "Profit Margin %",
+            "expression": "DIVIDE([Total Profit], [Total Sales], 0)",
+            "formatString": "0.00%",
+            "displayFolder": "01. Core KPIs",
+            "description": "Overall operating profit margin ratio."
+          },
+          {
+            "name": "Total Orders",
+            "expression": "DISTINCTCOUNT(Fact_Sales[Order_ID])",
+            "formatString": "#,0",
+            "displayFolder": "01. Core KPIs",
+            "description": "Distinct count of customer orders."
+          },
+          {
+            "name": "Units Sold",
+            "expression": "SUM(Fact_Sales[Quantity])",
+            "formatString": "#,0",
+            "displayFolder": "01. Core KPIs",
+            "description": "Total product units shipped."
+          },
+          {
+            "name": "Avg Order Value",
+            "expression": "DIVIDE([Total Sales], [Total Orders], 0)",
+            "formatString": "$#,0.00",
+            "displayFolder": "01. Core KPIs",
+            "description": "Average revenue generated per distinct order."
+          },
+          {
+            "name": "Sales YTD",
+            "expression": "TOTALYTD([Total Sales], Dim_Date[Date])",
+            "formatString": "$#,0.00",
+            "displayFolder": "02. Time Intelligence",
+            "description": "Year-to-date cumulative revenue."
+          },
+          {
+            "name": "Sales PY",
+            "expression": "CALCULATE([Total Sales], SAMEPERIODLASTYEAR(Dim_Date[Date]))",
+            "formatString": "$#,0.00",
+            "displayFolder": "02. Time Intelligence",
+            "description": "Prior year sales for the equivalent date period."
+          },
+          {
+            "name": "YoY Sales Growth %",
+            "expression": "DIVIDE([Total Sales] - [Sales PY], [Sales PY], BLANK())",
+            "formatString": "+0.0%;-0.0%;0.0%",
+            "displayFolder": "02. Time Intelligence",
+            "description": "Year-over-year percentage revenue growth."
+          },
+          {
+            "name": "Profit PY",
+            "expression": "CALCULATE([Total Profit], SAMEPERIODLASTYEAR(Dim_Date[Date]))",
+            "formatString": "$#,0.00",
+            "displayFolder": "02. Time Intelligence",
+            "description": "Prior year net profit."
+          },
+          {
+            "name": "YoY Profit Growth %",
+            "expression": "DIVIDE([Total Profit] - [Profit PY], ABS([Profit PY]), BLANK())",
+            "formatString": "+0.0%;-0.0%;0.0%",
+            "displayFolder": "02. Time Intelligence",
+            "description": "Year-over-year percentage profit growth."
+          },
+          {
+            "name": "Avg Discount %",
+            "expression": "AVERAGE(Fact_Sales[Discount])",
+            "formatString": "0.0%",
+            "displayFolder": "03. Profitability & Risk",
+            "description": "Average discount percentage applied per line item."
+          },
+          {
+            "name": "Loss Line Items",
+            "expression": "CALCULATE(COUNTROWS(Fact_Sales), Fact_Sales[Profit] < 0)",
+            "formatString": "#,0",
+            "displayFolder": "03. Profitability & Risk",
+            "description": "Number of order lines with negative profit."
+          },
+          {
+            "name": "Loss Amount",
+            "expression": "CALCULATE(SUM(Fact_Sales[Profit]), Fact_Sales[Profit] < 0)",
+            "formatString": "$#,0.00",
+            "displayFolder": "03. Profitability & Risk",
+            "description": "Total net losses incurred on unprofitable orders."
+          },
+          {
+            "name": "Profitable Orders %",
+            "expression": "DIVIDE(COUNTROWS(Fact_Sales) - [Loss Line Items], COUNTROWS(Fact_Sales), 0)",
+            "formatString": "0.0%",
+            "displayFolder": "03. Profitability & Risk",
+            "description": "Percentage of line items achieving positive profit."
+          },
+          {
+            "name": "Active Customers",
+            "expression": "DISTINCTCOUNT(Fact_Sales[Customer_ID])",
+            "formatString": "#,0",
+            "displayFolder": "04. Customer & Operations",
+            "description": "Unique purchasing customers."
+          },
+          {
+            "name": "Avg Shipping Days",
+            "expression": "AVERAGE(Fact_Sales[Shipping_Days])",
+            "formatString": "0.00",
+            "displayFolder": "04. Customer & Operations",
+            "description": "Mean fulfillment cycle in days between Order Date and Ship Date."
+          },
+          {
+            "name": "Sales per Customer",
+            "expression": "DIVIDE([Total Sales], [Active Customers], 0)",
+            "formatString": "$#,0.00",
+            "displayFolder": "04. Customer & Operations",
+            "description": "Average lifetime revenue per active customer."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "Fact_Sales_to_Dim_Date",
+        "fromTable": "Fact_Sales",
+        "fromColumn": "Order_Date",
+        "toTable": "Dim_Date",
+        "toColumn": "Date"
+      },
+      {
+        "name": "Fact_Sales_to_Dim_Customer",
+        "fromTable": "Fact_Sales",
+        "fromColumn": "Customer_ID",
+        "toTable": "Dim_Customer",
+        "toColumn": "Customer_ID"
+      },
+      {
+        "name": "Fact_Sales_to_Dim_Product",
+        "fromTable": "Fact_Sales",
+        "fromColumn": "Product_ID",
+        "toTable": "Dim_Product",
+        "toColumn": "Product_ID"
+      },
+      {
+        "name": "Fact_Sales_to_Dim_Geography",
+        "fromTable": "Fact_Sales",
+        "fromColumn": "Geo_ID",
+        "toTable": "Dim_Geography",
+        "toColumn": "Geo_ID"
+      }
+    ]
+  }
+}

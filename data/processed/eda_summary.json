@@ -1,0 +1,221 @@
+{
+  "row_counts": {
+    "Fact_Sales": 9994,
+    "Dim_Date": 1464,
+    "Dim_Customer": 793,
+    "Dim_Product": 1862,
+    "Dim_Geography": 632
+  },
+  "kpis": {
+    "total_sales": 2297200.86,
+    "total_profit": 286397.02,
+    "profit_margin_pct": 12.47,
+    "total_orders": 5009,
+    "total_quantity": 37873,
+    "avg_order_value": 458.61,
+    "avg_shipping_days": 3.96,
+    "loss_line_items": 1871
+  },
+  "yearly": [
+    {
+      "Year": 2014,
+      "Sales": 484247.4981,
+      "Profit": 49543.9741
+    },
+    {
+      "Year": 2015,
+      "Sales": 470532.509,
+      "Profit": 61618.6037
+    },
+    {
+      "Year": 2016,
+      "Sales": 609205.598,
+      "Profit": 81795.1743
+    },
+    {
+      "Year": 2017,
+      "Sales": 733215.2552,
+      "Profit": 93439.2696
+    }
+  ],
+  "by_category": [
+    {
+      "Category": "Technology",
+      "Sales": 836154.033,
+      "Profit": 145454.9481,
+      "Margin_Pct": 17.4
+    },
+    {
+      "Category": "Furniture",
+      "Sales": 741999.7953,
+      "Profit": 18451.2728,
+      "Margin_Pct": 2.49
+    },
+    {
+      "Category": "Office Supplies",
+      "Sales": 719047.032,
+      "Profit": 122490.8008,
+      "Margin_Pct": 17.04
+    }
+  ],
+  "by_subcategory": [
+    {
+      "Sub_Category": "Copiers",
+      "Sales": 149528.03,
+      "Profit": 55617.8249,
+      "Margin_Pct": 37.2
+    },
+    {
+      "Sub_Category": "Phones",
+      "Sales": 330007.054,
+      "Profit": 44515.7306,
+      "Margin_Pct": 13.49
+    },
+    {
+      "Sub_Category": "Accessories",
+      "Sales": 167380.318,
+      "Profit": 41936.6357,
+      "Margin_Pct": 25.05
+    },
+    {
+      "Sub_Category": "Paper",
+      "Sales": 78479.206,
+      "Profit": 34053.5693,
+      "Margin_Pct": 43.39
+    },
+    {
+      "Sub_Category": "Binders",
+      "Sales": 203412.733,
+      "Profit": 30221.7633,
+      "Margin_Pct": 14.86
+    },
+    {
+      "Sub_Category": "Chairs",
+      "Sales": 328449.103,
+      "Profit": 26590.1663,
+      "Margin_Pct": 8.1
+    },
+    {
+      "Sub_Category": "Storage",
+      "Sales": 223843.608,
+      "Profit": 21278.8264,
+      "Margin_Pct": 9.51
+    },
+    {
+      "Sub_Category": "Appliances",
+      "Sales": 107532.16100000001,
+      "Profit": 18138.005400000002,
+      "Margin_Pct": 16.87
+    },
+    {
+      "Sub_Category": "Furnishings",
+      "Sales": 91705.164,
+      "Profit": 13059.1436,
+      "Margin_Pct": 14.24
+    },
+    {
+      "Sub_Category": "Envelopes",
+      "Sales": 16476.402,
+      "Profit": 6964.1767,
+      "Margin_Pct": 42.27
+    },
+    {
+      "Sub_Category": "Art",
+      "Sales": 27118.792,
+      "Profit": 6527.787,
+      "Margin_Pct": 24.07
+    },
+    {
+      "Sub_Category": "Labels",
+      "Sales": 12486.312,
+      "Profit": 5546.254,
+      "Margin_Pct": 44.42
+    },
+    {
+      "Sub_Category": "Machines",
+      "Sales": 189238.631,
+      "Profit": 3384.7569,
+      "Margin_Pct": 1.79
+    },
+    {
+      "Sub_Category": "Fasteners",
+      "Sales": 3024.28,
+      "Profit": 949.5182,
+      "Margin_Pct": 31.4
+    },
+    {
+      "Sub_Category": "Supplies",
+      "Sales": 46673.538,
+      "Profit": -1189.0995,
+      "Margin_Pct": -2.55
+    },
+    {
+      "Sub_Category": "Bookcases",
+      "Sales": 114879.9963,
+      "Profit": -3472.556,
+      "Margin_Pct": -3.02
+    },
+    {
+      "Sub_Category": "Tables",
+      "Sales": 206965.532,
+      "Profit": -17725.4811,
+      "Margin_Pct": -8.56
+    }
+  ],
+  "by_region": [
+    {
+      "Region": "West",
+      "Sales": 725457.8245,
+      "Profit": 108418.4489,
+      "Margin_Pct": 14.94
+    },
+    {
+      "Region": "East",
+      "Sales": 678781.24,
+      "Profit": 91522.78,
+      "Margin_Pct": 13.48
+    },
+    {
+      "Region": "Central",
+      "Sales": 501239.8908,
+      "Profit": 39706.3625,
+      "Margin_Pct": 7.92
+    },
+    {
+      "Region": "South",
+      "Sales": 391721.905,
+      "Profit": 46749.4303,
+      "Margin_Pct": 11.93
+    }
+  ],
+  "by_discount_bucket": [
+    {
+      "Discount_Bucket": "0% (No Discount)",
+      "Sales": 1087908.47,
+      "Profit": 320987.6032,
+      "Orders": 4798,
+      "Margin_Pct": 29.51
+    },
+    {
+      "Discount_Bucket": "1% - 15% (Low)",
+      "Sales": 81927.8725,
+      "Profit": 10448.1685,
+      "Orders": 146,
+      "Margin_Pct": 12.75
+    },
+    {
+      "Discount_Bucket": "16% - 25% (Medium)",
+      "Sales": 764594.368,
+      "Profit": 90337.306,
+      "Orders": 3657,
+      "Margin_Pct": 11.82
+    },
+    {
+      "Discount_Bucket": "> 25% (Heavy)",
+      "Sales": 362770.1498,
+      "Profit": -135376.056,
+      "Orders": 1393,
+      "Margin_Pct": -37.32
+    }
+  ]
+}

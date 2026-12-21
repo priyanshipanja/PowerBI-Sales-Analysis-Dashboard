@@ -1,0 +1,79 @@
+{
+  "name": "WarmEditorialSuperstore",
+  "dataColors": [
+    "#675647",
+    "#6C6E36",
+    "#E3BD90",
+    "#9E3B24",
+    "#8A7968",
+    "#9A9B64",
+    "#DFD3B5",
+    "#3B3B3B"
+  ],
+  "background": "#FAF7F1",
+  "foreground": "#3B3B3B",
+  "tableAccent": "#675647",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FAF7F1"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#C0BDBC"
+              }
+            },
+            "radius": 8
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#675647"
+              }
+            },
+            "fontFamily": "Georgia",
+            "fontSize": 12,
+            "bold": true
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#3B3B3B"
+              }
+            },
+            "fontSize": 24
+          }
+        ],
+        "categoryLabels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#675647"
+              }
+            },
+            "fontSize": 11
+          }
+        ]
+      }
+    }
+  }
+}
