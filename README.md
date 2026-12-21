@@ -1,4 +1,4 @@
-# Superstore Sales & Profitability Analysis — Power BI Dashboard (Kaggle Dataset)
+# Superstore Sales & Profitability Analysis 
 
 ![Power BI](https://img.shields.io/badge/Power%20BI-PBIP%20%2B%20TMSL%20%2B%20DAX-F2C811?style=flat-square&logo=powerbi&logoColor=black)
 ![Data Source](https://img.shields.io/badge/Dataset-Kaggle%20Superstore%20(9%2C994%20Rows)-20BEFF?style=flat-square&logo=kaggle&logoColor=white)
